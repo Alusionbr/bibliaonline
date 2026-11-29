@@ -326,6 +326,8 @@ def verse_stack(v, big=False):
 def specimen_block(v):
     m = v.get("manuscrito") or {}
     img = m.get("imagem")
+    if not img and v.get("idioma") not in ("hebraico", "aramaico"):
+        return ""
     cap = esc(m.get("legenda",""))
     lic = esc(m.get("licenca",""))
     fonte_nome = esc(m.get("fonte_nome",""))
@@ -1205,9 +1207,12 @@ def build_chapter_page(livro, ch, verses, n_chapters, order):
     <h1>{esc(livro)} {ch}</h1>
     <button type="button" class="btn quiet focus-btn" data-focus-toggle title="Esconde menus e ferramentas para focar só no texto">☉ Modo leitura</button>
   </header>
-  <p class="reader-edition">Almeida 1911 <span>·</span> Texto e contexto, no seu ritmo.</p>
+  <div class="edition-control">
+    <span>Tradução de Almeida · 1911</span>
+    <button type="button" class="edition-switch" data-rt="orig" aria-pressed="false">Comparar com o original</button>
+  </div>
   <div class="reader-layout">
-  <details class="reader-companion" open>
+  <details class="reader-companion">
     <summary>Meu estudo <span>Plano e ferramentas</span></summary>
     <div class="companion-body">
       <div class="plan-context" data-plan-context hidden></div>
@@ -1266,6 +1271,26 @@ def build_home(topics, verses, articles, sources, order, struct):
     featured = next(v for v in verses if v["slug"]=="genesis-1-1")
     fsc = script_class(featured["idioma"], featured.get("dir","ltr"))
 
+    openings = []
+    for slug, lang, direction, count in (
+        ("genesis-1-1", "he", "rtl", 1),
+        ("joao-1-1", "grc", "ltr", 2),
+    ):
+        verse = next((v for v in verses if v["slug"] == slug), None)
+        if not verse or not verse.get("original"):
+            continue
+        phrase = " ".join(verse["original"].split()[:count])
+        openings.append(f'''
+        <div class="parallel-passage">
+          <a href="versiculos/{slug}/">{esc(verse["referencia"])} →</a>
+          <small>{lang_label(verse["idioma"])}</small>
+          <b lang="{lang}" dir="{direction}">{esc(phrase)}</b>
+          <details><summary>Ler o versículo</summary>
+            <p lang="{lang}" dir="{direction}">{esc(verse["original"])}</p>
+            <p>{esc(verse["texto_pt"])}</p>
+          </details>
+        </div>''')
+
     # temas (os livros saíram da home e vivem na seção própria em /ler/)
     chips = "".join(
         f'<a class="chip" href="ler/"><span class="gl">{esc(t["icone"])}</span>{esc(t["titulo"])}</a>'
@@ -1297,11 +1322,19 @@ def build_home(topics, verses, articles, sources, order, struct):
     </div>"""
 
     body = f"""
-<header class="home-welcome wrap" id="topo">
-  <p class="eyebrow">Seu encontro com a Palavra</p>
-  <h1>Um pouco a cada dia.<br>Um caminho de descobertas.</h1>
-  <p>Retome sua leitura e encontre espaço para refletir.</p>
-  <a class="resume-link" data-resume-reading href="ler/">Explorar a Bíblia</a>
+<header class="original-intro wrap" id="topo">
+  <div>
+    <p class="eyebrow">Estudo dos idiomas bíblicos</p>
+    <h1>A Bíblia no original</h1>
+    <p>O que você percebe quando lê o mesmo início em duas línguas? Compare as primeiras palavras de Gênesis e João com a tradução de Almeida.</p>
+    <a class="btn primary" href="versiculos/genesis-1-1/">Estudar Gênesis 1:1</a>
+    <a class="resume-link" data-resume-reading href="ler/">Explorar os livros</a>
+  </div>
+  <div class="parallel-sheet">
+    <p class="sheet-credit">Leitura comparada · Almeida 1911</p>
+    <h2>“No princípio”</h2>
+    <div class="parallel-columns">{''.join(openings)}</div>
+  </div>
 </header>
 
 <main id="main" class="home-main">
@@ -1750,3 +1783,4 @@ def main():
 
 if __name__=="__main__":
     main()
+
