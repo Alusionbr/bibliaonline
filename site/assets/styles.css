@@ -1391,3 +1391,25 @@ html.focus-read .reader-companion{display:none}
 }
 @media(max-width:360px){.brand-name{font-size:13px}.brand{gap:6px}.nav-in{padding-inline:12px}.home-welcome h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.journey *{transition:none}}
+
+/* Mesa de leitura: a abertura dos dois livros lado a lado. */
+.original-intro{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(24px,5vw,80px);padding-block:clamp(32px,6vw,80px)}
+.original-intro h1{font:normal clamp(2.8rem,5.8vw,5.6rem)/1 Georgia,serif;letter-spacing:-.055em;margin:.24em 0}
+.original-intro h1+p{max-width:44ch;line-height:1.7;margin:1rem 0 1.5rem}
+.original-intro .resume-link{display:inline-block;margin:8px}
+.parallel-sheet{background:#203e38;color:#fbf4de;padding:clamp(20px,3vw,42px);border-radius:4px 18px 18px 4px;border-inline-start:5px solid #af8853;box-shadow:0 5px 0 #bea782}
+.parallel-sheet h2{font:italic normal clamp(2.1rem,4vw,3.6rem)/1.15 Georgia,serif;color:inherit;margin:.35em 0 .55em}
+.sheet-credit,.parallel-passage small{font:600 .73rem/1.55 system-ui,sans-serif;letter-spacing:.06em;color:#d8c69f}
+.parallel-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.parallel-passage{border-top:1px solid #829287;padding-top:12px;min-width:0}
+.parallel-passage a,.parallel-passage summary{color:#fff5dc}
+.parallel-passage a{font-weight:650;text-underline-offset:3px}
+.parallel-passage small,.parallel-passage b{display:block}
+.parallel-passage b{font:normal clamp(1.65rem,3vw,2.6rem)/1.65 Georgia,serif;text-align:start;width:fit-content}
+.parallel-passage summary{cursor:pointer;font-size:.86rem;line-height:1.4;padding:12px 0}
+.parallel-passage details p{font-size:1rem;line-height:1.65;color:inherit}
+.edition-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 22px;font-size:.88rem;color:var(--muted)}
+.edition-switch{cursor:pointer;border:1px solid currentColor;background:var(--paper);color:var(--ink);border-radius:6px;padding:10px 14px;min-height:44px;font:inherit}
+.edition-switch[aria-pressed=true]{background:#203e38;color:#fff5dc}
+@media(max-width:760px){.original-intro{grid-template-columns:1fr;gap:20px}.original-intro h1+p{margin:.6rem 0 1rem}}
+
