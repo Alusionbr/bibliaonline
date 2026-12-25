@@ -6,6 +6,7 @@ e verifica que as páginas, o sitemap e o índice de busca saem como esperado.
 Pega regressões de integração que os testes unitários não enxergam.
 """
 import json
+from pathlib import Path
 
 import pytest
 
@@ -636,3 +637,23 @@ def test_leitor_conectado_ao_plano(site):
         assert token in app, token
     # o link enganoso "Meu plano" (que levava ao criador, não à leitura) saiu
     assert "🗓 Meu plano" not in cap
+
+
+def _css():
+    return (Path(__file__).resolve().parents[1] / "site" / "assets" / "styles.css").read_text("utf-8")
+
+
+def test_versiculos_visiveis_com_reduzir_movimento():
+    # A regra de "reduzir movimento" precisa vir depois da que esmaece o texto:
+    # com a mesma especificidade, a ultima vence.
+    css = _css()
+    esmaece = css.index(".verse-reveal{opacity:.55")
+    assert "@media(prefers-reduced-motion:reduce){.verse-reveal{opacity:1" in css[esmaece:]
+
+
+def test_texto_original_segue_o_tema():
+    # Cor fixa escura deixava o hebraico/grego invisivel no tema escuro.
+    css = _css()
+    for seletor in (".verse-hero .orig{", ".verse-stack .orig{"):
+        regra = css[css.index(seletor):].split("}", 1)[0]
+        assert "color:var(--ink)" in regra, seletor

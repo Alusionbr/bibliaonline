@@ -1033,7 +1033,7 @@ def build_article_page(a):
     secs = "".join(f"<h2>{esc(s['h'])}</h2><p>{esc(s['p'])}</p>" for s in a.get("conteudo",[]))
     notice = f'<div class="notice">{esc(a.get("fonte_status",""))}</div>' if a.get("fonte_status") else ""
     body = f"""
-<main id="main" class="wrap verse-page">
+<main id="main" class="wrap verse-page article-page">
   <p class="crumb"><a href="{prefix}index.html">Início</a> · <a href="{prefix}index.html#artigos">Artigos</a> · {esc(a['titulo'])}</p>
   <header class="verse-head">
     <span class="lang-tag lang-hebraico">Artigo</span>
@@ -1072,7 +1072,7 @@ def build_books_index(order, struct):
       {era_tag}
     </a>"""
     body = f"""
-<main id="main" class="wrap verse-page">
+<main id="main" class="wrap verse-page index-page">
   <p class="crumb"><a href="{prefix}index.html">Início</a> · Livros</p>
   <header class="verse-head"><h1>Livros da Bíblia</h1></header>
   <p class="read" style="color:var(--muted)">{n_at} livros do Antigo Testamento e {n_nt} do Novo — escolha um para ler capítulo a capítulo. Cada versículo abre a página completa com manuscrito e contexto.</p>
@@ -1112,7 +1112,7 @@ def build_timeline_page(order, struct):
     {grade}
   </section>"""
     body = f"""
-<main id="main" class="wrap verse-page">
+<main id="main" class="wrap verse-page index-page">
   <p class="crumb"><a href="{prefix}index.html">Início</a> · Linha do tempo</p>
   <header class="verse-head"><h1>Linha do tempo da Bíblia</h1></header>
   <p class="read" style="color:var(--muted)">Os livros na ordem histórica dos acontecimentos, de Gênesis ao Apocalipse. <b>Datas aproximadas</b> — as estimativas variam entre estudiosos.</p>
@@ -1150,7 +1150,7 @@ def build_book_page(livro, chapters, order):
     chips = "".join(
         f'<a class="chip chapter-chip" href="{ch}/">{ch}</a>' for ch in sorted(chapters))
     body = f"""
-<main id="main" class="wrap verse-page">
+<main id="main" class="wrap verse-page index-page">
   <p class="crumb"><a href="{prefix}index.html">Início</a> · <a href="../">Livros</a> · {esc(livro)}</p>
   <header class="verse-head"><h1>{esc(livro)}</h1></header>
   {book_jump(prefix, order, livro)}
@@ -1511,7 +1511,7 @@ def build_annotations_page():
     desc = "Suas marcações e anotações de estudo, salvas neste navegador. Copie ou baixe para uso externo."
     canonical = f"{BASE_URL}/anotacoes/"
     body = """
-<main id="main" class="wrap verse-page">
+<main id="main" class="wrap verse-page index-page">
   <p class="crumb"><a href="../index.html">Início</a> · Anotações</p>
   <header class="verse-head"><h1>Minhas anotações</h1></header>
   <p class="read" style="color:var(--muted)">Suas marcações e notas ficam salvas <b>neste navegador</b> (offline, sem servidor). Use os botões para copiar ou baixar tudo para uso externo.</p>
